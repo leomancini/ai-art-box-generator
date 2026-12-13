@@ -3,7 +3,7 @@ import path from "path";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
 import { execFileSync } from "child_process";
-import { slotOptions, styleNotes } from "../config.js";
+import { slotOptions, styleNotes, stylePeople } from "../config.js";
 
 dotenv.config();
 
@@ -41,6 +41,10 @@ const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 // canvas, or lays the scene out as a poster with titles, slogans and a border.
 const FULL_FRAME =
   "The result must be a landscape image where the artwork itself fills the entire frame edge to edge, with no blank margins or empty bars on any side. Apply only the visual style: do not lay it out as a poster or brochure, and do not add any titles, captions, slogans, logos, lettering, borders or decorative frames.";
+
+// The one exception to "no lettering": it is part of a traditional Chinese painting
+const CALLIGRAPHY =
+  " The only exception is a short column of Chinese calligraphy and a red seal stamp in a corner, as part of the painting.";
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -182,7 +186,7 @@ const stages = {
           out: path.join(STYLES_DIR, `${i}-${j}.png`),
           source: path.join(BASE_DIR, `${i}.png`),
           minChange: MIN_STYLE_CHANGE,
-          text: `Redraw this image as ${style} (${styleNotes[j]}). Keep the layout: same composition, framing and viewpoint, with every person, vehicle, building and object at the same size and in the same position. Details may be adapted to suit the style, but nothing should be added, removed, moved or resized. Change the rendering completely: rebuild every surface from the marks of that style rather than from photographic detail. It must be instantly recognizable as that style and look nothing like a photograph. ${FULL_FRAME}`
+          text: `Redraw this image as ${style} (${styleNotes[j]}). Keep the layout: same composition, framing and viewpoint, with every person, vehicle, building and object at the same size and in the same position. Any people should be ${stylePeople[j]}, in the same places and poses. Details may be adapted to suit the style, but nothing should be added, removed, moved or resized. Change the rendering completely: rebuild every surface from the marks of that style rather than from photographic detail. It must be instantly recognizable as that style and look nothing like a photograph. ${FULL_FRAME}${j === 3 ? CALLIGRAPHY : ""}`
         }))
       )
     ),
@@ -195,7 +199,7 @@ const stages = {
           subjects.map((subject, k) => ({
             out: path.join(SUBJECTS_DIR, `${i}-${j}-${k}.png`),
             source: path.join(STYLES_DIR, `${i}-${j}.png`),
-            text: `Add a person who is ${subject} to this scene, with whatever props that needs. The person and what they are doing must be obvious at a glance, the first thing a viewer notices: place them prominently in the foreground, large (about a third to half the height of the image), fully visible and unobstructed, with the activity and its props unmistakable. Never tiny, distant, in silhouette or hidden inside a vehicle or building. Change only that: keep the art style, composition, framing, colors and everything else in the image exactly as it is. The image must stay stylized in its existing style, never photorealistic. ${FULL_FRAME}`
+            text: `Add a person who is ${subject} to this scene, with whatever props that needs. The person should be one of the ${stylePeople[j]}. The person and what they are doing must be obvious at a glance, the first thing a viewer notices: place them prominently in the foreground, large (about a third to half the height of the image), fully visible and unobstructed, with the activity and its props unmistakable. Never tiny, distant, in silhouette or hidden inside a vehicle or building. Change only that: keep the art style, composition, framing, colors and everything else in the image exactly as it is. The image must stay stylized in its existing style, never photorealistic. ${FULL_FRAME}`
           }))
         )
       )
