@@ -28,5 +28,17 @@ export const slotOptions = [
   ]
 ];
 
+// What each style in slotOptions[1] looks like, in the same order. Used by
+// generate-images-nano-banana-3.js so the model commits to the style instead
+// of handing back a lightly filtered photo.
+export const styleNotes = [
+  "flat screen-printed colors, simplified shapes, halftone dots and paper grain",
+  "stylized digital illustration with bold geometric patterns, saturated color and glowing neon accents",
+  "thick, loose, visible oil brushstrokes, dabs of broken color, soft edges, no fine detail",
+  "ink brush lines and soft watercolor washes on aged rice paper",
+  "retro-futurist flat illustration with bold simplified shapes and a limited palette",
+  "high-contrast black and white, deep shadows, hard light and film grain"
+];
+
 // Export default for convenience
-export default { slotOptions };
+export default { slotOptions, styleNotes };

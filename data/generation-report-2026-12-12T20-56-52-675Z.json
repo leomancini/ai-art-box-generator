@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-12T20:56:52.675Z",
+  "model": "gemini-nano-banana-3",
+  "aspectRatio": "16:9",
+  "imageSize": "1K",
+  "limit": 6,
+  "results": [
+    {
+      "stage": "subjects",
+      "generated": 6,
+      "skipped": 0,
+      "missingSource": [],
+      "failed": []
+    }
+  ]
+}
