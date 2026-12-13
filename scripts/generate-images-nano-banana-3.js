@@ -195,7 +195,7 @@ const stages = {
           subjects.map((subject, k) => ({
             out: path.join(SUBJECTS_DIR, `${i}-${j}-${k}.png`),
             source: path.join(STYLES_DIR, `${i}-${j}.png`),
-            text: `Make sure there is someone who is ${subject} in this scene. Change only that: keep the art style, composition, framing, colors and everything else in the image exactly as it is. The image must stay stylized in its existing style, never photorealistic. ${FULL_FRAME}`
+            text: `Add a person who is ${subject} to this scene, with whatever props that needs. The person and what they are doing must be obvious at a glance, the first thing a viewer notices: place them prominently in the foreground, large (about a third to half the height of the image), fully visible and unobstructed, with the activity and its props unmistakable. Never tiny, distant, in silhouette or hidden inside a vehicle or building. Change only that: keep the art style, composition, framing, colors and everything else in the image exactly as it is. The image must stay stylized in its existing style, never photorealistic. ${FULL_FRAME}`
           }))
         )
       )
